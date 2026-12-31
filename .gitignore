@@ -1,0 +1,4 @@
+art/preview-*.png
+build/
+__pycache__/
+art/hero.png

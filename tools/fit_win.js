@@ -1,0 +1,5 @@
+// 엔진 점수를 실제 승률로 바꾸는 계산식 맞추기
+const fs=require('fs');(async()=>{const K=await require('./common')('/home/claude/dl/nn/janggi-9991472750de.nnue');const G=JSON.parse(fs.readFileSync('/tmp/corpus.json')),D=[];const t0=Date.now();
+for(let i=0;i<G.length&&Date.now()-t0<400e3;i++){const g=G[i];if(!g.r)continue;for(const q of[.15,.35,.55,.75]){const k=Math.floor(g.moves.length*q),v=K.go(g.fen,g.moves.slice(0,k),'nodes 6000',1,'janggicasual')[0];if(!v||v.mate!=null)continue;const w=K.rules.state('janggicasual',g.fen,g.moves.slice(0,k)).fen.split(' ')[1]=='w';D.push([(w?1:-1)*v.cp,g.r>0?1:0,q])}}
+const ll=(s,b,d)=>d.reduce((t,[c,y])=>{const p=1/(1+Math.exp(-(c-b)/s));return t+Math.log(Math.max(1e-9,y?p:1-p))},0)/d.length;let B=[-9];for(let s=80;s<900;s+=10)for(let b=-100;b<160;b+=10){const l=ll(s,b,D);if(l>B[0])B=[l,s,b]}console.log(D.length,'최적',B,'지금',ll(350,0,D));
+for(const[a,b]of[[-900,-400],[-400,-200],[-200,-80],[-80,80],[80,200],[200,400],[400,900]]){const x=D.filter(d=>d[0]>=a&&d[0]<b);console.log(a,b,x.length,'초승률',(100*x.reduce((t,d)=>t+d[1],0)/x.length).toFixed(0))}})()

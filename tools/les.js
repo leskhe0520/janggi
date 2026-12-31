@@ -1,0 +1,4 @@
+// 강의 번역 글 읽기. '# 제목 | 설명' 아래로 한 줄이 한 장면. '~'로 시작하면 맞혔을 때 말, '?'는 보기(/ 로 나눔), '*'는 핵심 정리(| 로 나눔).
+exports.parse=t=>{const L=[];for(const l of t.split('\n')){if(!l.trim())continue;if(l[0]=='#'){const[a,b]=l.slice(1).split('|');L.push({t:a.trim(),d:(b||'').trim(),s:[]});continue}const S=L.at(-1).s;
+ if(l[0]=='~')S.at(-1).ok=l.slice(1).trim();else if(l[0]=='?')S.at(-1).q=l.slice(1).split(' / ').map(x=>x.trim());else if(l[0]=='*'){const k=l.slice(1).split('|').map(x=>x.trim()),cj=/[\u3040-\u9fff]/.test(k[0]);S.push({k,x:k.map(x=>/[.。?？]$/.test(x)?x:x+(cj?'。':'.')).join(cj?'':' ')})}else S.push({x:l.trim()})}return L};
+if(require.main==module){const fs=require('fs'),o={};for(const g of['en','ja','zh'])o[g]=exports.parse(fs.readFileSync(__dirname+`/../web/i18n/lessons.${g}.txt`,'utf8'));process.stdout.write(JSON.stringify(o))}

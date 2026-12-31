@@ -1,0 +1,192 @@
+Engine source notes (GPL-3.0-or-later)
+Base: https://github.com/fairy-stockfish/fairy-stockfish.wasm commit 718ebc6801702408f6650598cc52bcf87946696c
+Neural network: janggi-9991472750de.nnue from https://github.com/fairy-stockfish/Fairy-Stockfish-NNUE (GPL-3.0)
+Game source: https://github.com/leskhe0520/janggi
+1) git clone the base  2) apply single-thread.patch  3) put janggi_web.cpp and build_web.sh in src/  4) sh build_web.sh (Emscripten 4.0.9)
+
+===== single-thread.patch =====
+diff --git a/src/thread.cpp b/src/thread.cpp
+index fc78957..13a9383 100644
+--- a/src/thread.cpp
++++ b/src/thread.cpp
+@@ -36,6 +36,13 @@ ThreadPool Threads; // Global object
+ /// Thread constructor launches the thread and waits until it goes to sleep
+ /// in idle_loop(). Note that 'searching' and 'exit' should be already set.
+ 
++#ifdef SINGLE_THREAD
++Thread::Thread(size_t n) : idx(n) { searching = false; }
++Thread::~Thread() {}
++void Thread::start_searching() { searching = true; search(); searching = false; }
++void Thread::wait_for_search_finished() {}
++void Thread::idle_loop() {}
++#else
+ Thread::Thread(size_t n) : idx(n), stdThread(&Thread::idle_loop, this) {
+ 
+   wait_for_search_finished();
+@@ -55,6 +62,8 @@ Thread::~Thread() {
+ }
+ 
+ 
++#endif
++
+ /// Thread::clear() reset histories, usually before a new game
+ 
+ void Thread::clear() {
+@@ -76,6 +85,7 @@ void Thread::clear() {
+ }
+ 
+ 
++#ifndef SINGLE_THREAD
+ /// Thread::start_searching() wakes up the thread that will start the search
+ 
+ void Thread::start_searching() {
+@@ -131,6 +141,8 @@ void Thread::idle_loop() {
+   }
+ }
+ 
++#endif
++
+ /// ThreadPool::set() creates/destroys threads to match the requested number.
+ /// Created and launched threads will immediately go to sleep in idle_loop.
+ /// Upon resizing, threads are recreated to allow for binding if necessary.
+diff --git a/src/thread.h b/src/thread.h
+index 464be79..b798456 100644
+--- a/src/thread.h
++++ b/src/thread.h
+@@ -45,7 +45,9 @@ class Thread {
+   std::condition_variable cv;
+   size_t idx;
+   bool exit = false, searching = true; // Set before starting std::thread
++#ifndef SINGLE_THREAD
+   NativeThread stdThread;
++#endif
+ 
+ public:
+   explicit Thread(size_t);
+
+===== janggi_web.cpp =====
+// Single-threaded web entry point for Fairy-Stockfish (GPL-3.0-or-later).
+// Exposes jg_init / jg_cmd (UCI subset, "go" runs synchronously) / jg_state (janggi rules as JSON).
+#include <emscripten.h>
+#include <iostream>
+#include <sstream>
+#include "bitboard.h"
+#include "endgame.h"
+#include "evaluate.h"
+#include "movegen.h"
+#include "piece.h"
+#include "position.h"
+#include "psqt.h"
+#include "search.h"
+#include "syzygy/tbprobe.h"
+#include "thread.h"
+#include "tt.h"
+#include "uci.h"
+#include "variant.h"
+using namespace Stockfish;
+
+static Position pos;
+static StateListPtr states;
+static std::string out;
+
+static const Variant* cur() { return variants.find(Options["UCI_Variant"])->second; }
+
+static void setup(std::istringstream& is) {
+  std::string t, fen;
+  is >> t;
+  if (t == "startpos") { fen = cur()->startFen; is >> t; }
+  else while (is >> t && t != "moves") fen += t + " ";
+  states = StateListPtr(new std::deque<StateInfo>(1));
+  pos.set(cur(), fen, false, &states->back(), Threads.main());
+  Move m;
+  while (is >> t && (m = UCI::to_move(pos, t)) != MOVE_NONE) {
+    states->emplace_back();
+    pos.do_move(m, states->back());
+  }
+}
+
+extern "C" {
+EMSCRIPTEN_KEEPALIVE void jg_init() {
+  pieceMap.init();
+  variants.init();
+  UCI::init(Options);
+  Tune::init();
+  PSQT::init(variants.find(Options["UCI_Variant"])->second);
+  Bitboards::init();
+  Position::init();
+  Bitbases::init();
+  Endgames::init();
+  Threads.set(1);
+  Search::clear();
+  Options["Use NNUE"] = std::string("false");
+  Options["UCI_Variant"] = std::string("janggimodern");
+}
+
+EMSCRIPTEN_KEEPALIVE void jg_cmd(const char* s) {
+  std::istringstream is(s);
+  std::string t, name, value;
+  is >> t;
+  if (t == "setoption") {
+    is >> t;
+    while (is >> t && t != "value") name += (name.empty() ? "" : " ") + t;
+    while (is >> t) value += (value.empty() ? "" : " ") + t;
+    if (Options.count(name)) Options[name] = value;
+  }
+  else if (t == "ucinewgame") Search::clear();
+  else if (t == "position") setup(is);
+  else if (t == "go") {
+    Search::LimitsType l;
+    l.startTime = now();
+    while (is >> t)
+      if (t == "depth") is >> l.depth;
+      else if (t == "nodes") is >> l.nodes;
+      else if (t == "movetime") is >> l.movetime;
+    if (!l.depth && !l.nodes && !l.movetime) l.depth = 8;   // never search without a limit
+    Threads.start_thinking(pos, states, l, false);
+  }
+}
+
+// Rules snapshot of the position last set with "position ..."
+EMSCRIPTEN_KEEPALIVE const char* jg_state() {
+  std::ostringstream o;
+  o << "{\"fen\":\"" << pos.fen() << "\",\"check\":" << (pos.checkers() ? 1 : 0)
+    << ",\"bikjang\":" << (pos.bikjang() ? 1 : 0) << ",\"rule50\":" << pos.rule50_count() << ",\"moves\":[";
+  int n = 0;
+  std::string banned;
+  for (const auto& m : MoveList<LEGAL>(pos)) {
+    std::string u = '"' + UCI::move(pos, m) + '"';
+    o << (n++ ? "," : "") << u;
+    // Moves that lose at once by the repetition rules: the interface refuses them
+    StateInfo st;
+    Value w = VALUE_DRAW;
+    pos.do_move(m, st);
+    if (!pos.is_immediate_game_end(w) && pos.is_optional_game_end(w) && w > 0
+        && pos.rule50_count() < 2 * pos.n_move_rule())
+      banned += (banned.empty() ? "" : ",") + u;
+    pos.undo_move(m);
+  }
+  Value v = VALUE_DRAW;
+  std::string why;
+  if (pos.is_immediate_game_end(v)) why = "agree";
+  else if (!n) { v = pos.checkers() ? -VALUE_MATE : VALUE_DRAW; why = "mate"; }
+  else if (pos.is_optional_game_end(v)) why = "repeat";
+  o << "],\"banned\":[" << banned;
+  int r = why.empty() || v == VALUE_DRAW ? 0 : (v > 0) == (pos.side_to_move() == WHITE) ? 1 : -1;
+  o << "],\"over\":\"" << why << "\",\"result\":" << r << "}";
+  out = o.str();
+  return out.c_str();
+}
+}
+
+===== build_web.sh =====
+#!/bin/sh
+# Builds janggi-engine.js / janggi-engine.wasm (needs Emscripten)
+set -e
+mkdir -p objn
+SRCS="janggi_web.cpp benchmark.cpp bitbase.cpp bitboard.cpp endgame.cpp evaluate.cpp material.cpp misc.cpp movegen.cpp movepick.cpp pawns.cpp position.cpp psqt.cpp search.cpp thread.cpp timeman.cpp tt.cpp uci.cpp ucioption.cpp tune.cpp syzygy/tbprobe.cpp nnue/evaluate_nnue.cpp nnue/features/half_ka_v2.cpp nnue/features/half_ka_v2_variants.cpp partner.cpp parser.cpp piece.cpp variant.cpp xboard.cpp"
+F="-O3 -std=c++17 -DNDEBUG -DNNUE_EMBEDDING_OFF -DSINGLE_THREAD -DLARGEBOARDS -DPRECOMPUTED_MAGICS -DIS_64BIT -DUSE_POPCNT -msimd128 -msse4.1 -DUSE_SSE41 -DUSE_SSSE3 -DUSE_SSE2 -DUSE_SSE -flto"
+for s in $SRCS; do echo "$s"; done | xargs -P 2 -I{} sh -c 'o=objn/$(echo {} | tr / _).o; [ "$o" -nt {} ] || emcc '"$F"' -c {} -o $o'
+# uci.cpp's interactive loop reads stdin through a JS helper that this build never calls
+emcc $F objn/*.o -o janggi-engine.js -s MODULARIZE=1 -s EXPORT_NAME=JanggiEngine -s ENVIRONMENT=web,worker,node \
+ -s INITIAL_MEMORY=64MB -s ALLOW_MEMORY_GROWTH=1 -s MAXIMUM_MEMORY=512MB -s STACK_SIZE=8MB \
+ -s EXPORTED_RUNTIME_METHODS=ccall,cwrap,FS -s FILESYSTEM=1 -s ERROR_ON_UNDEFINED_SYMBOLS=1

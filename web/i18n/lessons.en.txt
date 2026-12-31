@@ -1,0 +1,553 @@
+# The board and the pieces | The points, the pieces and what they are worth
+Janggi is a game between two sides, Cho and Han. The green pieces at the bottom are Cho, and the red pieces at the top are Han. Cho moves first. You win by leaving the enemy general with no way to escape.
+The board has ten lines across and nine lines down. Pieces stand where the lines cross, not inside the squares. Each point has a two-digit name: first the row, then the column. The marked point is {79}, where the soldier on the far right stands.
+Rows are counted from the top as one, two, three, and the bottom row is written as zero, not ten. So Cho's left chariot stands on {01}.
+The box with the diagonal lines is the palace. The general and the guards never leave it.
+Every piece is worth points. The chariot is worth the most at 13, the cannon 7, and the horse 5.
+Elephants and guards are worth 3 each, and soldiers 2. Cho's pieces add up to 72 points. Han moves second and gets an extra point and a half, so Han starts with 73.5. If nobody is checkmated, these points decide the game.
+* Cho at the bottom, Han at the top | A point is named by two digits, row then column | Chariot 13, cannon 7, horse 5, elephant 3, guard 3, soldier 2
+# Moving the chariot and the cannon | The strongest piece, and the one that needs something to jump
+The chariot moves any distance along a row or a column until something is in the way. The dots show where it can go. If it meets an enemy piece, it can take it and stops there.
+Inside a palace the chariot can also move along the diagonal lines. Notice how the chariot in the corner of the palace can go all the way to the end of the diagonal.
+The cannon can only move by jumping over exactly one piece. The piece it jumps is called the screen. Here it jumps the soldier beside it and lands beyond.
+A cannon cannot jump over another cannon. This is the same shape as before, but now the screen is a cannon, so there is nowhere to go.
+A cannon cannot capture a cannon either. It can only go as far as the point just in front of it.
+Try it yourself. Take the soldier with the cannon on {72}.
+~ Correct. The cannon used your own soldier as a screen and jumped over it to capture.
+* The chariot goes straight until it is blocked | The cannon has to jump over one piece | A cannon can neither jump nor capture a cannon
+# The horse, the elephant and how to block them | If the way is blocked, they cannot move
+The horse moves one step straight, then one step diagonally outward. It can reach up to eight points.
+If a piece stands on that first step, the horse cannot go that way. We will call it the blocking point. Here the point above is blocked, so the two moves going up are gone.
+The elephant moves one step straight, then two steps diagonally. It reaches farther than the horse, but it also has a longer way to travel.
+Both points the elephant passes over have to be empty. Here a single soldier stands in its way, and one of its moves is gone.
+Once you know about blocking points, you can also see free protection. This horse seems to be attacking the chariot on {44}, but the point above it is blocked, so it cannot take.
+This time the way is open. Take the chariot with the horse.
+~ Good. A 5-point horse just captured a 13-point chariot.
+* The horse: one straight, one diagonal | The elephant: one straight, two diagonal | A blocked path means no move
+# The soldier, the guard, the general and the palace | How the smaller pieces move
+Soldiers move one step forward or sideways. They can never go back, so think before you push one forward. It cannot come home.
+Once a soldier enters the enemy palace, it can also move forward along the diagonal lines.
+The general moves one step along the lines inside the palace. From the center point it can go in all eight directions.
+On the points in the middle of each side there are no diagonals, so it has fewer moves.
+Guards move exactly like the general. They are bodyguards who stand beside it and shield it.
+* Soldiers go only forward and sideways | The general and the guards stay in the palace | Inside a palace the diagonal lines count too
+# Check, answering a check, and checkmate | How the game is won and how it ends
+Threatening to capture the enemy general is called check, or janggun in Korean. Let us move the chariot and give one.
+The chariot now looks straight down the column at the general. The opponent has to respond. Answering a check is called meonggun.
+There are three ways to answer a check: move the general away, capture the piece giving check, or put something in between. Here a guard moved to the center and blocked.
+If none of the three works, it is checkmate. This position comes from a real game. What happens if Cho's chariot goes to the top row?
+Checkmate. The chariot controls the entire top row, and Han's own guards block the way down, so the general has nowhere to go.
+When the two generals face each other with nothing in between, it is called bikjang. Depending on the rules, the game is then drawn or decided on points. Many online games are played without this rule. You can choose which rule to use in the New game window.
+* A check must be answered | Move away, capture or block | If all three fail, it is checkmate
+# Reading moves and the words we use | Terms you will meet in these lessons
+Moves can be written down as a game record. {P7978} means the soldier on {79} moved to {78}. First comes the piece, then where it was, then where it went.
+Read this one and play it: {N0887}.
+~ Correct. The horse on {08} came out to {87}.
+Two words you will hear often. The blocking point is the point a horse or an elephant has to pass over. The screen is the piece a cannon jumps. Here the soldier on {55} stands on the horse's blocking point, and the soldier on {74} is a screen.
+A cannon placed in the center, right in front of your general, is the central cannon. Bringing the general down to the bottom row, where it is safer, is called settling the general. A general left alone with no guards is a bare general.
+Soldiers standing side by side are linked soldiers. Giving up a piece to take one of the same kind is an exchange. Swapping chariots is a chariot exchange, and swapping soldiers is a soldier exchange.
+Let us check. What is a central cannon?
+~ Correct. You will hear this one a lot.
+? A cannon in the center, in front of the general / A cannon on the back row / A cannon that has been captured
+* {P7978} means the soldier on {79} moves to {78} | The blocking point stops a horse or an elephant; the screen is what a cannon jumps | A central cannon stands in front of the general; a settled general stands on the bottom row
+# Rules that are easy to mix up | Repetition, passing, points and bikjang
+In janggi you may skip your turn. This is called passing. It is useful when any move would only hurt you. You cannot pass while you are in check.
+So, unlike chess, janggi has no stalemate. If you have nothing to play, you simply pass.
+Repeating the same position over and over is not allowed. In particular, you cannot save a game by giving check forever. In this game, a move that would repeat the position is marked with a cross and cannot be played.
+There are several versions of the bikjang rule, where the two generals face each other. Some decide the game on points, some call it a draw, and some do not use it at all. Always check which rule applies before you start.
+You are in check. Which of these can you not do?
+~ Correct. A check must always be answered.
+? Move the general away / Pass / Capture the piece giving check
+* A check that cannot be answered is checkmate | If you have nothing to play, you can pass | You cannot repeat the same moves forever
+# Four answers to a threat | Move, protect, block or strike back
+When your opponent moves, first ask yourself what that move is after. Here the chariot on {45} is attacking the horse on {75}.
+The first answer is to move away. It is the easiest, but retreating costs you a turn. Best of all is a square where you escape and attack at the same time.
+The second answer is to protect. If you slide the soldier on {73} next to it, the horse can be taken but your soldier takes back. Nobody gives a 13-point chariot for a 5-point horse, so that is enough. Move the soldier.
+~ Good. Now the chariot cannot take the horse.
+The third answer is to block. Chariots and cannons cannot attack once their path is closed. Send the soldier to {65} to close it.
+~ Correct. The horse cannot protect the soldier there, so always check that the blocking piece will not simply be taken.
+The fourth answer is to capture the attacker. It is easy to overlook, and often the best reply of all. Can you find it?
+~ Excellent. You won a chariot for nothing.
+Sometimes protecting is not enough. If your chariot is attacked by a horse or a soldier, protecting it does not help, because you would give up 13 points for something cheap. As a rule, expensive pieces should move away.
+An enemy soldier attacks your chariot. What should you think of first?
+~ Correct. An expensive piece moves away. It does not wait to be protected.
+? Put a soldier beside the chariot to protect it / Move the chariot or capture the soldier / Play somewhere else
+* First see what your opponent is after | Look at moving, protecting, blocking and capturing, in that order | Protect only when your piece is worth the same or less
+# Practice answering checks | Each kind of check has its own answer
+How you answer depends on the piece giving check. Against a chariot, you can put something in between. Block with a guard.
+~ Good. The guard stepped in the way.
+A cannon check only works while there is a screen. Here the soldier on {75} is the screen. Slide it to the side and the check disappears. This answer exists only against cannons.
+~ Correct. Without the screen the cannon has nothing to jump.
+You can also add a second piece, because a cannon cannot jump over two. Move the chariot to {85}.
+~ Correct. There are now two pieces in between, so the cannon cannot jump. Just make sure the cannon cannot take the chariot you put there.
+A horse check can be stopped at its blocking point. The horse on {76} passes over {86} to reach {95}, so a piece on {86} would do. If your chariot can simply take the horse, though, that is even better.
+~ That is right. If you can capture it, do that first.
+Which answer works only against a cannon check?
+~ Correct. No other check can be answered this way.
+? Moving the general / Removing the screen the cannon was jumping / Capturing the cannon
+* Block a chariot check in between | Against a cannon, remove the screen or add another piece | Against a horse, block its blocking point
+# Counting a trade | Count to the end before you capture
+Before you take a piece, always check whether it can be taken back. The chariot can take this horse. Should it?
+The soldier beside it takes back. You gained 5 points and lost 13, so you are down 8. A protected piece is not free.
+This time the horse can take a chariot. Again a soldier protects it.
+It was taken back, but you gained 13 points and lost 5. You are up 8. Even when you are recaptured, trading for a more expensive piece is a gain.
+Here is the order. First, how much do I win by capturing? Second, how much do I lose if they take back? Third, can I then capture again? Count to the end, and capture only if the total is in your favor.
+One last thing to remember. When you are ahead, trades make your life easier. With fewer pieces on the board, your opponent has less to turn the game around with. When you are behind, avoid trades and keep things complicated.
+* First check whether you can be recaptured | Capture only when the final count is in your favor | Trade when ahead, avoid trades when behind
+# Using your soldiers | Strong together, weak apart
+A soldier alone is weak. The soldiers on {73} and {77} are far apart, so if one is attacked, nothing can help it.
+Side by side it is different. Take one and its neighbor takes back. These are linked soldiers.
+A soldier protects the points in front and to the sides, but never behind. If you rush forward, you leave a gap. Advance together, in line with the soldier next to you.
+In the endgame, soldiers become powerful. This position is from a real game. Two soldiers can give checkmate in two moves. Play the first one.
+~ Correct. Check from a soldier.
+The general runs, and the other soldier steps in diagonally for checkmate. Do not forget that soldiers can also move diagonally inside the enemy palace.
+* Soldiers are strong when they stand together | They cannot go back, so advance with care | Soldiers are precious in the endgame
+# Using your cannons | Making screens and taking them away
+A cannon needs a screen to do anything. With a soldier in front of the central cannon, it jumps that soldier and attacks down the center column.
+If the soldier disappears, the enemy soldier becomes the screen and the target changes. Before you move a piece that serves as a screen, check what the cannon was protecting.
+Cannons are strong in the opening and the middlegame, when there are plenty of pieces to jump. As the endgame approaches, screens run out and cannons fade. Horses are the opposite: they come alive when the board clears and nothing blocks them.
+So as the endgame gets close, it can make sense to trade your cannon for an enemy horse. You lose on points, but the real strength may be about even. When points decide the game, though, those 2 points can matter, so count first.
+* A cannon lives by its screens | Check before you move a screen | In the endgame a horse can be better than a cannon
+# Four jobs for the opening | Chariot, horses, central cannon and a safe general
+In the opening, getting your pieces to good points comes before fighting. There are four jobs: open a path for the chariot, bring out the horses, put a cannon in the center, and make the general safe.
+First, open a path for the chariot. Slide the edge soldier to the side and the chariot behind it can suddenly see down the whole column. In 1,893 real games, six out of ten first moves by Cho did exactly this.
+Second, bring out the horses. A horse that comes out makes room on the back row and gives the cannon something to jump.
+Third, put a cannon in the center in front of the general. This is the central cannon. It jumped over the horse that had just come out. It guards the general and aims down the center column.
+The other horse comes out too. Now both horses have left the back row and look toward the center.
+Fourth, bring the general down to the bottom row. In the middle of the palace it can be attacked from every side, but on the bottom row there are fewer directions to worry about.
+Start fighting only after these four jobs are done. If a single chariot goes out early, soldiers and horses will chase it around and you will lose time.
+* Open the chariot's path and bring out the horses | Place the central cannon and settle the general | Fight after all four are done
+# Choosing a setup | Where the horses and elephants stand shapes the game
+Before a game starts you may swap the places of your horses and elephants. This is your setup. In formal games Han, who moves second, sets up first, and Cho chooses after seeing it. We write setups from left to right, with H for horse and E for elephant.
+In H-E-E-H both horses stand on the outside. Both can step forward easily, which leads to the paired horses opening. It is solid and well balanced.
+In H-E-H-E and E-H-E-H one horse is outside and the other inside. The outer horse goes forward and the inner one goes to a corner of the palace. This is the corner horse opening.
+In E-H-H-E both horses are on the inside, which gives the double corner horses. The general is well guarded, but the center soldier is weak and the opening is hard to handle.
+If you are new, pick one setup and stay with it for about twenty games. If you keep changing, the patterns never sink in. The Stats page also shows how you score with each setup.
+Which setup has both horses on the outside?
+~ Correct. This is the one that leads to paired horses.
+? E-H-H-E / H-E-E-H / E-H-E-H
+* Your setup decides which openings you can use | Start with H-E-E-H or H-E-H-E | Pick one and play at least twenty games with it
+# The corner horse opening | The most popular basic opening
+In the corner horse opening, one horse stands on a corner of your palace. You start from H-E-H-E or E-H-E-H. It is balanced and the most widely played, so it is a good first opening to learn.
+Both sides slide an edge soldier to open a path for the chariot. This is the most common start from these setups.
+The outer horse takes a big step forward. It is sometimes called the advanced horse.
+Jump over that horse to put a cannon in the center. In real corner horse games, seven times out of ten there is a cannon here within twenty-four moves.
+Now place the inner horse on the corner of the palace. This is where the opening gets its name. The corner horse stays near the general, while the advanced horse protects the center soldier.
+The strength of this opening is its balance of defense and attack. The corner horse guards the general and the advanced horse does the fighting. One caution: only the advanced horse protects the center soldier, so before you move it, make sure that soldier will be all right. Once the frame is up, tidy the guards and the general to keep the general safe.
+* One horse forward, one horse to the corner | A good first opening to learn | The advanced horse protects the center soldier
+# The paired horses opening | Two horses that support each other
+Paired horses start from H-E-E-H. In Korean the opening is named after mandarin ducks, because the two horses look after each other like a pair of them.
+Slide a soldier to open the chariot's path and bring out a horse.
+Jump over the horse and place the central cannon. In real H-E-E-H games, nine out of ten players did this. It is almost never left out.
+When the other horse comes out, the frame is complete.
+Both horses watch the point {75} in the center. If your opponent comes for the center soldier, you can take back twice. When one horse moves forward, the other backs it up.
+This opening is solid and suits players who like to take their time. The drawback is that the two elephants easily get stuck inside. Your homework is to move the soldiers and make a way out for them.
+* Both horses watch {75} | The defense is solid | Make a way out for the elephants
+# Playing Han | The mindset of the side that moves second
+So far we have looked from Cho's side. This time the board is turned and we sit on Han's side. The red pieces at the bottom are yours. The names of the points stay the same, so your back row is row 1 and the numbers grow as you move forward.
+Han moves second, so Han is one move behind. In return Han gets a point and a half. That means Han is in no hurry. If you meet Cho's attack calmly and the pieces come off evenly, Han is ahead on points.
+Cho slid the edge soldier to open the chariot's path. Han brings out a horse. You do not have to copy your opponent. Play the moves your own position needs.
+Han also jumps over the horse to place a central cannon, then slides the edge soldier to open the chariot's path. The preparation is almost the same as Cho's.
+The outer elephant came out to {46}. Sliding the edge soldier aside made room for it. It now looks straight at Cho's soldiers.
+While Cho tidied the soldiers, Han moved a guard and the general to settle the general. The engine calls this position about even. Han started a move behind and has caught up.
+Both sides have lost the same pieces and the game has reached the endgame. Who is ahead on points?
+~ Correct. With the extra point and a half, Han is ahead. It is Cho who has to hurry.
+? Cho / Han / They are equal
+* Han is a move behind but starts with a point and a half | There is no hurry; just build the same solid position | If things end up even, Han wins
+# The double corner horses | A horse on each corner of the palace
+Double corner horses start from E-H-H-E. Both horses begin on the inside, so they end up side by side on the two corners.
+First put a horse on one corner.
+Jump over it and place the central cannon.
+The center soldier has moved up one step. In this opening it easily becomes a target for enemy cannons, so in real games it is often dealt with this early.
+Put the other horse on the other corner to finish.
+With both horses right beside it, the general is safe. But corner horses do not protect the center soldier in front of them, so the center tends to be weak. When we asked the computer about all four setups, this one scored lowest. Try it once you are comfortable with other openings.
+* Both horses on the corners | A safe general but a weak center soldier | Try it once you have some experience
+# The central elephant opening | An elephant in front of the general instead of a cannon
+In the central elephant opening, an elephant takes the point in front of the general instead of a cannon. The idea is to keep both cannons free.
+First open the chariot's path.
+Moving the inner horse to the corner clears the way for the elephant.
+The elephant steps in front of the general. This is the central elephant.
+Now both cannons can jump back and forth on either side and make trouble for the opponent. Koreans call this kind of play nongpo, a battle of roaming cannons.
+On the other hand, the elephant does not protect the point right in front of it. The center gets thin, so bring your soldiers together to thicken it and tidy the guards. If this is new to you, practice the corner horse or paired horses first.
+* An elephant in front of the general instead of a cannon | Both cannons stay free | The center is thin, so gather the soldiers
+# Common mistakes in the opening | Real mistakes found in real games
+These mistakes were found by running real games through the engine. In the first position it is Cho's move. The edge soldier has slid away, so there is nothing in front of the chariot on {09}. Cho jumped the horse from {83} to {64}.
+It looks lively. Now it is Han's turn. Punish the mistake with the cannon on {33}.
+~ Exactly. The cannon went to the edge column.
+Using the soldier on {49} as a screen, the cannon attacks the chariot on the edge. If the chariot leaves, the cannon takes over the column. After sliding the edge soldier, bring the chariot forward early to avoid this. The engine's choice was also {R0969}.
+Second position. This time it is Han's move. Cho's chariot on {67} is attacking the horse on {37}. Han moved a chariot from {19} to {29}.
+The chariot moved, but it does not protect the horse. What should Cho do?
+~ Correct. The horse was free.
+One step farther, on {39}, the chariot would have protected the horse. This is what happens when you see the threat and then get lost in another idea.
+Third position. Cho moved the chariot up from {01} to {91}. It is now on the same row as the general. What is dangerous about that?
+Han has a beautiful move here. Use the cannon on {38}.
+~ Excellent. Check.
+The cannon jumps the guard on {96} and gives check. The general steps away, and the chariot behind it is lost. Put your general and chariot on one line and they can be skewered like this.
+* Without the edge soldier, the edge chariot is exposed to cannons | Before you move a horse, look at what it was protecting | A general and a chariot on one line are in danger
+# Attacking two pieces at once | Attack two, win one
+This is from a real game. Cho's horse is on {75}. Find the point where it attacks two pieces at once.
+~ Exactly. The horse went to {56}.
+The horse now attacks the chariot on {44} and the cannon on {35} together. The opponent can save only one of them. This is called a fork.
+Elephants can fork from far away too. Where should the elephant on {84} go?
+~ Correct. {67} it is.
+The elephant aims at the cannon on {35} and the chariot on {39}. Because elephants look so far, opponents often miss them.
+Here is how to find a fork. Pick two expensive enemy pieces first, then work backward and look for a point where your horse or elephant would see both.
+* First pick two expensive enemy pieces | Work backward to find a point for your horse or elephant | One move cannot save both
+# Discovered check | Check and attack in a single move
+Cho's cannon is on {06}, and the enemy general stands at the other end of the same column. But there is nothing in between to jump, so it is not check. Move the horse from {15} to {36}.
+~ Excellent. The horse became the cannon's screen.
+The horse serves as the screen, so the cannon now gives check. At the same time the horse attacks the enemy horse on {48}. While the opponent deals with the check, you can win it.
+Moving one piece so that another gives check is very powerful. The check must be answered, so the piece that moved effectively gets a free move.
+Here is a similar example. If the horse goes from {56} to {35}, it gives check itself and also becomes a screen for the cannon on {05}.
+The opponent blocked with a chariot, but the cannon jumped the horse and took it. Even if the cannon is taken back, you traded a 7-point cannon for a 13-point chariot, which is a big gain.
+* The piece that moves becomes a screen | Check and attack in one move | The opponent has to answer the check first
+# Pins: pieces that cannot move | Nailing down enemy pieces with chariots and cannons
+Cho's chariot looks down the center column at the horse on {35}. Behind the horse is the general. If the horse moves, the chariot can take the general, so the horse is stuck. This is called a pin.
+A pinned piece cannot run, which makes it a good target. Attack it by sliding the soldier next to it.
+~ Good. The soldier means to take the horse next.
+The horse cannot escape. A 2-point soldier is hunting a 5-point horse, so you have nothing to lose. When you pin something, attack it again with a cheap piece.
+Cannons can pin too. The cannon looks over a soldier at the horse, and the general is behind it. The shape is different but the idea is the same.
+Pins also help with checkmate. If the guard on {25} moves, the cannon takes the general. So when the chariot goes to the top row, that guard cannot block.
+~ Checkmate. A pinned guard cannot even defend.
+When your own piece is pinned, first step the general aside or put another piece in between. The best protection is not to line up expensive pieces in front of your general in the first place.
+* A piece in front of the general can be pinned | A pinned piece cannot protect anything | Attack a pinned piece again with a cheap one
+# Skewers: move the front, win the back | Hitting the piece hidden behind the general
+The partner of the pin is the skewer. When a general and a chariot stand on the same line, a check pushes the general away and you take the chariot behind it.
+If Cho's chariot goes to the top row, it is check. Try it.
+~ Check. What happens when the general steps away?
+The general moved, and the chariot behind it was taken. That is 13 points for free.
+This is from a real game. Cho moved the guard from {04} to {95}. Now the space between the general and the chariot on {01} is empty.
+It is Han's move. Give check with the cannon on {17}.
+~ Correct. A cannon check.
+Cho answered the check by moving the guard that served as the screen. But now the general itself became the screen, and the cannon jumped it to take the chariot at the end. When a cannon's screen changes, so does its target.
+How do you avoid being skewered?
+~ Correct. It is simple, and yet people fall for it all the time.
+? Do not leave the general and a chariot on the same line / Always keep a chariot next to the general / Trade off all the cannons
+* Two expensive pieces on one line are an opportunity | Push the general away with check and take what is behind it | Keep your own general and chariots on different lines
+# Blocking horses, elephants and chariots | Stopping a piece without capturing it
+Han's horse on {65} is attacking the guard on {84}. To get to {84} it has to pass over {75}. Block it with a soldier.
+~ Well done. The horse's way is closed.
+Both of the horse's moves downward are gone. You neither moved away nor protected anything, and yet the attack is over.
+Elephants have two blocking points, so they are even easier to stop. See where an enemy elephant wants to come out and leave a soldier or a horse in its way, and it can do nothing.
+Blocking points are also why elephants feel stuck in the opening. For the elephant on {02} to come out, the horse beside it and the soldier in front have to make way. Sliding a soldier often means opening a path for an elephant.
+An enemy horse is attacking one of your pieces. What is the cheapest way to stop it?
+~ Correct. This one habit will save you from a lot of horses.
+? Protect with a chariot / Put a piece on the horse's blocking point / Move the general
+* Block the blocking point and horses and elephants stop | Shut in a chariot by closing its path with soldiers | Arrange your soldiers so that your own pieces are not blocked
+# Making good use of your chariots | Putting your strongest piece to work
+A chariot with something in front of it does nothing. Here the chariot on {01} can only go as far as the point behind the soldier.
+Slide the soldier to the side.
+~ Good. The chariot now has a much longer road.
+A column with nothing in front is called an open file. The chariot can now go all the way into the enemy camp in one move. The side that takes an open file first has the advantage.
+But a chariot that rushes into the middle without support becomes a target. Soldiers and horses are cheap, so whenever they come near, the chariot has to run. While it runs, your opponent builds a good position for free.
+Two chariots working together are the most dangerous of all. One pins a guard and the other comes in from the side. You will see this again in the lesson on what is left in the endgame: this position is mate in five.
+Where should your chariot be in the opening?
+~ Correct. A chariot belongs where it is safe and can see far.
+? Rushed into the middle / On an open file, or on a row behind your own soldiers / Shut in beside the general
+* Put chariots on open files | Do not leave them where cheap pieces can chase them | Two chariots together are the most dangerous
+# Making good use of horses and elephants | One jump, two targets
+In the corner a horse has only two moves.
+In the center it has eight. The same 5-point piece can be four times as strong depending on where it stands. When you move a horse, move it toward the center.
+This is from a real game. Use the horse on {66} to attack a chariot and a cannon at once.
+~ Correct. The chariot on {73} and the cannon on {35} are both caught.
+One jump and two targets. As long as nothing blocks them, horses are dangerous because they appear suddenly from the side.
+Now the elephant. Give check with the elephant on {79} and attack a chariot at the same time.
+~ Excellent. Check from an elephant.
+While the general stepped away, the elephant took the chariot. A 3-point elephant won a 13-point chariot. Keep an eye out for points where an elephant can give check from far away.
+* A horse has more moves the closer it is to the center | Elephants aim from far away and are easy to miss | Always look for points where a horse or elephant gives check
+# When you have to defend | Retreating with a gain
+Defending matters as much as attacking. The chariot on {43} is attacking the cannon on {45}. Where is the best place for the cannon?
+~ Correct. It went back in front of the general and became a central cannon.
+It did not just run. It returned to a point where it guards the general and aims down the center. When you retreat, choose the point where the piece does the most work.
+A similar position. The chariot on {18} is attacking the cannon on {88}. Find a good point for it.
+~ Good. The center again.
+The chariot on {97} is attacking the soldier on {77}. There is a move that escapes and attacks at the same time.
+~ Exactly. The soldier gets away and attacks a cannon.
+A 2-point soldier is chasing a 7-point cannon, and now it is the opponent who has to hurry. Moves that defend and attack together change the course of a game.
+* When you retreat, go to a good point | Best of all, retreat and attack at once | One good defensive move is worth one good attacking move
+# Double check: two pieces at once | The strongest check, and it cannot be blocked
+When one piece moves and two pieces give check at the same time, it is a double check. Move the chariot on {24}. The cannon on {12} is a hint.
+~ Checkmate.
+The chariot gives check and also serves as the screen for the cannon on {12}. Block the chariot and the cannon remains; block the cannon and the chariot remains.
+The same idea again. This time there is a cannon on {28}. Find the checkmate.
+~ Checkmate.
+The chariot stands right next to the general. The general would like to take it, but the cannon on {85} covers that column. Three pieces are working together.
+Horses can do it too. When a horse in front of your central cannon steps aside and gives check, the cannon and the horse give check together.
+Han moved a guard and escaped once, but a soldier became the screen again and it was checkmate. Whenever your own horse stands in front of your central cannon, think of this.
+* Blocking does not help when two pieces give check | Usually only a general move can answer it | Watch for horses and soldiers that move in front of a cannon
+# Winning with a sacrifice | Giving up a chariot to give checkmate
+Sometimes you have to give up your chariot to win. This is mate in two. The first move is a check that takes the cannon with the chariot on {18}. Play it.
+~ Good. This chariot is about to be taken.
+Han has no choice but to take the chariot with a guard. But once that guard leaves, the general stands open. Finish it.
+~ Checkmate.
+You gave up a 13-point chariot and won the game. The whole point was to drag away the guard that was protecting the general.
+One more. Mate in two again. You have two chariots and a horse on {44}.
+~ Correct. You take a guard with check.
+Han took back with the other guard. Now finish with the remaining chariot.
+~ Checkmate.
+Giving up one chariot removed both guards. The general would like to take the last chariot, but the horse on {44} protects it.
+Be careful. Sacrifice only when you can see all the way to checkmate or a certain gain. If you throw a chariot away because it feels right, you will simply lose. Solving lots of checkmate puzzles trains your eye for this.
+* Drag away the guards and the general is exposed | A sacrifice starts with check | If you cannot see it to the end, do not sacrifice
+# Basic checkmate patterns | Four finishes that come up often
+First, the chariot and the horse together. Play the checkmate.
+~ Checkmate.
+The chariot gives check on the top row. The horse on {45} covers the points where the general could run. The chariot attacks and the horse closes the exits.
+Second, the chariot and the cannon. The central cannon looks down the center column, so the guards can hardly move. Where is the checkmate?
+~ Checkmate.
+The chariot goes to the top row and it is over. Could a guard step across to block? Then the cannon on {85} would jump the other guard and take the general. The guards are pinned.
+Third, a soldier finishes. Two chariots are pinning the guards on both sides. Where should the soldier go?
+~ Checkmate.
+The soldier stands right in front of the general. If a guard takes it, a chariot takes the general through the point the guard left.
+Fourth, a cannon gives support from behind. Put the chariot right next to the general.
+~ Checkmate.
+The chariot is next to the general, but the general cannot take it, because the cannon on {06} jumps the guard to protect it. A chariot with good support can go right up to the general.
+* Chariot and horse, chariot and cannon, a soldier, a cannon's support | One piece attacks, another closes the exits | With support you can go right up to the general
+# Reading mates a few moves ahead | Close the exits before you give check
+People who are good at checkmate do not start with check. They first close the points where the general could run. This is mate in two. Find a first move that is not check.
+~ That is the one.
+The horse went to {33}. It is not check, but the general has less room. Now whatever the opponent does, the next move is waiting.
+The general stepped aside, but the soldier moved into the center for checkmate. The horse protects the soldier, so it cannot even be taken.
+Now a mate in three. The first move takes a cannon with check.
+~ Good. Let us follow it to the end.
+The chariot gives check, the general moves, and then, instead of another check, the horse comes to {34}. It looks like a quiet move, but the net is complete.
+The chariot slides over for checkmate. When you practice, first list every move that gives check. If none works, look for a move that closes the general's exits. There are plenty of these on the Puzzles page.
+* Closing the exits often comes before giving check | List every move that gives check | Practice checkmate puzzles every day
+# Can you win with what is left? | Endings checked by computer
+In the endgame you need to know which pieces are enough to win. We checked them one by one with the engine. First, two soldiers against a bare general. It is mate in three. Play the first move.
+~ Good. The soldiers come closer side by side.
+While Han passes, the two soldiers move in for checkmate. Each protects the other, so the general cannot take them. That is why soldiers are so precious in the endgame.
+Give Han a single guard and the story changes. Even after a long search the engine found no checkmate with two soldiers. One guard makes that much difference.
+One horse and one soldier also beat a bare general. It takes four moves. The soldier takes its place first and the horse backs it up.
+Once the horse stood where it protected the soldier, the soldier stepped into the center for checkmate.
+Surprisingly, a single chariot has a hard time mating even a bare general. The engine could not find a mate either, because the opponent can simply pass instead of moving. Keep at least one soldier or horse to go with your chariot.
+With two chariots you can break through even two guards. It is mate in five. Let us watch it to the end.
+One chariot pins a guard, the other helps from the side, and in the end a guard falls and it is checkmate. To beat a general with both guards, remember that you need about two major pieces.
+You are ahead in the endgame, and your opponent offers to trade your last soldier. All you have is a chariot and that soldier. What do you do?
+~ Correct. A lone chariot struggles to give checkmate, so keep its helper. If you would win on points anyway, trading is fine too.
+? Count the points, and keep the soldier if you need it to win / Always trade / Always trade the chariot
+* Two soldiers beat a bare general | One chariot alone can hardly mate even a bare general | Two chariots break through two guards
+# Protecting your own general | Avoiding the positions that lose most games
+Most lost games are lost because the general was not safe. In the middle of the palace it has to worry about front, back, both sides and the diagonals.
+This is one of the most solid shapes. The general is on the bottom row, and the two guards stand in layers in front of it. An attack down the center does not get through at once.
+But guards that stand too close can also get in the way. We have seen this checkmate before. Han's two guards block their own general's escape.
+So look at two things together. Is the front closed? And if a chariot comes to the back row, can you move away or block? Keeping one of your chariots near the back row takes care of this weakness.
+When an enemy chariot comes to a line near your general, prepare early. Here Han's chariot can come down to the back row. Bring your own chariot back near it and you are safe.
+When is the general in the most danger?
+~ Correct. Keep both guards beside the general to the end if you can.
+? When it is on the bottom row with guards beside it / When the guards are far away and the general has stepped forward / When there is a central cannon
+* General on the bottom row, guards beside it | Leave one point for the general to escape to | When an enemy chariot lines up with your general, prepare at once
+# Winning on points | How to finish when there is no checkmate
+When neither side can force checkmate, points decide. In online janggi, points are counted when nothing has been captured for a long time or when both players pass in a row.
+Han gets a bonus of a point and a half, so if the remaining pieces are the same, Cho loses. When you play Cho, you need to be at least 2 points ahead, that is, one soldier.
+If you are ahead, do not take risks. Keep the general and the guards together, trade expensive pieces, and make the game simple. When there is nothing good to play, passing is a fine move.
+If you are behind, do the opposite. Avoid trades and bring your chariots, cannons and horses together to start a fight near the enemy general. Winning just one more soldier can turn the result around.
+* Han gets a point and a half as a bonus | Keep it simple when ahead, complicated when behind | One soldier can decide the game
+# Judging a position and making a plan | Three questions that tell you who is better
+When you do not know what to do, judge the position first. Start with points. Cho has a chariot, a cannon, a guard and two soldiers. Han has a chariot, a cannon, a guard and one soldier. With the bonus, who is ahead?
+~ Correct. Cho has 27 points and Han has 26.5 with the bonus. Being a soldier up is only half a point.
+? Cho is ahead / Han is ahead / They are equal
+Second is the safety of the generals. If your general is exposed, you are not really winning, whatever the points say. Is it on the bottom row? Are the guards beside it? Is there a way in for an enemy chariot?
+Third is activity. A blocked chariot or a horse in the corner does not do the work its points suggest. Count how many of your pieces are idle, and how many of theirs.
+Once you have looked at these three things, the plan makes itself. If you are ahead on points, trade. If your general is in danger, protect it first. If a piece is idle, move that one. You do not need a grand strategy every time.
+You are ahead on points, but the center in front of your general is empty and two enemy chariots are coming. What comes first?
+~ Correct. When you are ahead, the attack is your opponent's last hope. Stop it and you win.
+? Take one more soldier / Tidy the general and guards, and offer to trade chariots / Pass
+The evaluation bar beside the board is the engine weighing all three of these. Before you look at the bar, judge for yourself and then compare. Your feel for positions will grow quickly.
+* Look at points, safety and activity | Trade when you are better, complicate when you are worse | Plan around the piece that is doing the least
+# What 1,893 real games tell us | How strong players actually play
+We collected 1,893 online janggi games and counted. Only the numbers are used here, no names. An average game lasted 117 moves.
+Cho's most common first move was {P7978}, in 739 games, followed by {P7172} in 468. Together that is 64 percent of all games. Both open a path for a chariot.
+Cho's favorite setup was H-E-E-H with 625 games. H-E-H-E had 586, E-H-E-H had 501, and E-H-H-E had 181. Not many people like to start with both horses inside.
+Han won more often in these games: 58 percent, against 41 for Cho. That depends on whose games were collected, so it does not mean Han is always better. Take it as a sign that the point-and-a-half bonus is worth something.
+Looking at Cho's position after twenty-four moves, a central cannon was in place in 64 to 90 percent of games, depending on the setup. If you do not know what to play, bring out a horse and place a central cannon. Strong players do the same.
+If you want to know which moves are good here, turn on Openings while you play. It shows the engine's choices with their winning chances, and if the same position appears in games you have imported, it tells you how many.
+* 64 percent of first moves slide the edge soldier | The central cannon is almost never left out | Use the opening helper to look up the same position
+# Corner horse against paired horses | When H-E-H-E meets E-H-E-H
+This is the matchup we met most often in the collected games, 241 times. We will follow it for nearly twenty moves, picking popular moves that the engine also approves of.
+Up to here everything is almost routine. Open the chariot's path, bring out a horse, place the central cannon. Both sides look the same.
+Cho slid the center soldier to the side. It seems to weaken the center, but there is a big idea behind it. It clears {75} so that an elephant can sit there.
+While Han put a horse on the corner, the elephant came out to {75}. From here it looks straight at the enemy soldiers. An elephant that was stuck now has the best seat on the board.
+Han does the same: slide the center soldier and put an elephant on {45}. Cho also puts a horse on the corner. With an elephant in the center on both sides, this is a model corner horse game.
+Before fighting, Cho tidies the guards and the general. Han's chariot came out to {51} and took a wide row.
+Cho moves the general to one side and brings a guard up to the center to make things solid. The engine finds this position slightly easier for Cho. From here the chariot goes to {69} and the fight begins.
+What was the main reason for sliding the center soldier?
+~ Correct. Understanding this one move will change your openings.
+? To let the general come forward / To make a seat for the elephant / To give the soldier away
+* Slide the center soldier to make room for an elephant | Whoever gets an elephant to {75} first holds the center | Do not put off tidying the general
+# How to play the paired horses | Solid development from H-E-E-H
+H-E-E-H was Cho's most popular setup, and this matchup came up 235 times. The secret of the paired horses is not to hurry.
+Two horses and a central cannon: the frame is up in seven moves. Nothing has touched the opponent yet.
+When Han's elephant came to {46}, Cho moved the center soldier next to its neighbor. The soldiers are now solid and {75} is free.
+Both sides tidy their generals. In quiet positions like this, settling your general even one move sooner lets you attack without worry later.
+The chariot took one step out to {61}, ready to move sideways, and the elephant came out to the empty {75}. Both horses protect {75}, so the elephant is secure.
+The engine calls this about even. The paired horses do not give you a big lead from the start. They are an opening that holds together and waits. Hit back when your opponent overreaches.
+Why is the elephant on {75} so secure in the paired horses?
+~ Correct. The teamwork of the two horses is the heart of this opening.
+? Because both horses protect it / Because the general is right behind it / Because the opponent has no cannons
+* Bring out both horses, then tidy the soldiers | The inner elephant goes to {75} | Settle the general, then swing the chariot sideways
+# The corner horse from E-H-E-H | Using the right-hand horse first
+E-H-E-H is H-E-H-E in a mirror. Instead of memorizing twice as much, just swap left and right in your head. This matchup came up 182 times.
+Slide the left soldier, bring out the right horse, and jump over it to place the central cannon. The order is exactly the same as before.
+Slide the center soldier to the right and send the elephant from {07} to {75}. It is the move you have already learned.
+Cho put the inner horse on the corner, and Han also brought an elephant to the center. Both sides are good models.
+Cho raised a guard, moved the general to the corner and brought the other guard to the center. In this shape an attack down the center column does not reach the general. The engine thinks Cho is a little ahead.
+Now you can slide the soldier in front of the chariot on {09} and put it to use. Rather than memorizing whole sequences, remember six steps: horse, central cannon, center soldier, elephant, corner horse, general.
+* The corner horse with left and right swapped | Slide the soldier to {76} and use the outer elephant | Guard to {96}, general to {06}, and it is hidden away
+# Paired horses with Han | Holding and hitting back against E-H-E-H
+You are Han with H-E-E-H, and your opponent has E-H-E-H. There were 223 games like this, and Han won slightly more of them.
+Cho opened the right side, so Han brings out the horse on the same side and jumps over it to place the central cannon. You guard the side where the enemy chariot will come out first.
+Cho also placed a central cannon. Han brings out the other horse, and now both are ready. Cho's cannon aims at the center, but your own central cannon is in the way, so sliding the soldier does not give check.
+The other cannon moves to {34}, right beside the central one. Two cannons in front of the general make a thick wall.
+Cho's chariot comes out, and Han pulls the soldiers together. With no stragglers, there is no gap for the chariot to enter.
+Both of Cho's chariots are out, on {61} and {69}. Han pushes the edge soldier one step toward one of them. When a soldier chases a chariot, the opponent loses a turn.
+It looks like pure defense, but this is a good plan for Han. Cho is the one who has to do something, and if Cho overreaches, you can hit back.
+When the central cannons face each other, what does yours do?
+~ Correct. Cannons can neither jump nor capture each other, so a cannon facing a cannon is an excellent shield.
+? It keeps you out of check when the opponent slides a soldier / It can capture the enemy cannon / It does nothing
+* Guard the center first with two horses and a central cannon | Add the other cannon in front of the general to thicken it | When Cho's chariots come far out, squeeze them with soldiers
+# A change of pace: the central elephant | {C8287} and {B0885}
+You can reach the central elephant from the corner horse setup too. It is a way to change things while your opponent prepares a central cannon.
+First put the inner horse on the corner. This also clears the way for the elephant on {08}.
+Instead of placing a central cannon, Cho jumped the corner horse and sent the cannon to {87}. Two cannons are now gathered on the right.
+Then the elephant steps in front of the general. When an unexpected shape appears, players who only know memorized moves get confused.
+The two cannons aim at the opponent's right side. Every time they move a chariot or a horse there, they have to think about your cannons.
+To be honest, the engine calls this even or slightly uncomfortable for Cho. Learn it as a surprise to bring out now and then rather than as your everyday opening.
+* Shift the cannon and put the elephant in front of the general | Two cannons bother the enemy chariot and horse | The engine calls it even or slightly worse
+# Playing with and against double corner horses | A fight over the center soldier
+Whether you play the double corner horses or face them, there is one thing to know. Corner horses do not protect the soldier on {75}.
+So Cho moved the soldier up to {65}. There the corner horses on {84} and {86} can protect it.
+After putting a horse on each corner, Cho brought the outer elephant out to {74}. Now the elephant fights in front and the horses guard the general behind.
+Han slides the center soldier to open the way. That is how you meet the double corner horses: open the center and keep knocking on it with the central cannon, an elephant and a chariot.
+If your opponent plays the double corner horses, take your time. Place a central cannon, slide the center soldier and seat an elephant on {45}. Their attack is slow, so you have time to prepare.
+Why do the double corner horses push the center soldier from {75} to {65}?
+~ Correct. Once you know what the horses protect, the point of the move is clear.
+? Because the corner horses can protect it there / Because it is closer to the enemy general / To block a chariot
+* With double corner horses, see to the center soldier first | Against them, aim at the center | Remember that corner horses do not protect that soldier
+# Opening trap 1: check by sliding a soldier | The moment the soldier in front of the central cannon moves
+This trap really works. Cho placed a central cannon first, and Han does not have one yet. Down the center column stand Cho's cannon, Cho's soldier, Han's soldier and Han's general.
+Han brought the general down without preparing the center. Cho has a good move here. Can you find it?
+~ That is it. The soldier slid aside and it is check.
+With two pieces in front, the cannon could not jump. When the soldier slid away, only the soldier on {45} was left, and it became the screen. That is why it is check.
+Han blocked with a cannon, but thanks to the check Cho gained a move and seated an elephant on {75}. No piece was won, but one move is a lot in the opening.
+The defense is simple. When your opponent places a central cannon, place your own, or put one more piece on the center column. Then sliding the soldier does not give check.
+The same trap in another form. It is Han's move. In a real game, someone pushed the center soldier from {45} to {55} here.
+What is Cho's answer?
+~ Correct. Slide the soldier and it is check again.
+This time the elephant went through {75} and even took the soldier on {43}. Once you face a central cannon, do not move your center soldier lightly.
+* With a central cannon, sliding the center soldier gives check | When your opponent plays one, close the center soon | Against a good reply the trap gains little
+# Opening trap 2: chariots caught by cannons | How chariots are lost on the edge and along a row
+A chariot is always caught by a cannon in the same way: there is exactly one piece between them. That one piece becomes the screen.
+This is from a real game. Cho's chariot is on {81}. Cho moved it up to {71}. Han has a cannon on {31}.
+What is wrong with that? Find Han's move.
+~ Correct. The cannon jumped the elephant on {41} and took the chariot.
+A 13-point chariot is gone in one move. Whenever you move a chariot, check whether an enemy cannon is on the same line as the point you are going to. Look along both the column and the row.
+This time Han moved a chariot from {21} to {29}, putting both chariots on one column. Find a move for Cho that attacks that column.
+It is Cho's turn. Use the cannon on {86}.
+~ Good. The cannon has reached the edge column.
+The cannon looks over the soldier on {79} at the chariot on {29}. The other chariot behind protects it, but that does not help. Trading a 7-point cannon for a 13-point chariot is a big win for Cho.
+There is one piece between your chariot and an enemy cannon. How do you make it safe?
+~ Correct. Empty the space or make it two pieces, and the cannon cannot jump.
+? Leave it there and protect it / Move the chariot, or change the number of pieces in between / Move the general
+* Before you move a chariot, look for enemy cannons | One piece between a cannon and your chariot is dangerous | None or two is safe
+# Handicap games 1: receiving | Keeping your lead to the end
+When two players differ in strength, the stronger one removes some pieces before starting. This is a handicap game. Here Han has given up a chariot. You can choose a handicap in the New game window too.
+According to the engine, giving up a chariot matters most, then a cannon, a horse and an elephant, the same order as the points. With an extra chariot you are winning by a lot from the start.
+The side receiving the handicap needs no special moves. Bring out the horses and place the central cannon as you have learned. Even if your opponent starts a fight with odd moves, finish your position first.
+With an extra chariot, the easiest plan is to trade chariots. After the trade you still have one and your opponent has none. Offer the exchange.
+~ Good. Keep making the game simpler like this.
+Players with a lead usually lose for one of two reasons. They grab the bait, or they attack too hard when they are already winning. When someone offers you a piece for free, first ask why.
+You received a chariot, and your opponent offers to trade chariots. What do you do?
+~ Correct. Once their last chariot is gone, nothing can stop yours.
+? Trade / Avoid it / Pass
+* Remember that you are winning from the start | Every even trade helps you | Do not rush your attack
+# Handicap games 2: giving | Holding on and turning a worse game around
+This time you are the one who gave up a chariot. What you learn here works in every game where you have fallen behind, not only with a handicap.
+First, build your usual solid position. If you overreach from the start because you are behind, you only lose faster.
+Second, avoid trades. The more pieces are left, the more chances your opponent has to go wrong. Above all, do not give away your last chariot easily.
+Third, keep asking questions. Threaten something with every move. It is hard to answer correctly every time. This is where forks and skewers come in.
+Fourth, prepare to go after the general. You cannot win on points, so checkmate is the goal. Gather your chariot, horses and cannons on one side of the enemy general.
+You are far behind on points. What is a good plan?
+~ Correct. Simple when you are better, complicated when you are worse. It holds for all of janggi.
+? Trade chariots and make the game simple / Keep pieces on the board and make it complicated / Keep passing
+* Avoid trades and keep plenty of pieces | Keep giving your opponent problems to solve | This works in every game where you are behind
+# Annotated game 1: a win with the paired horses | A real game that ended in 55 moves
+Let us watch a whole game to see how everything you have learned is used. It is a real online game with the names removed. Cho won in 55 moves.
+Cho plays the paired horses and Han the corner horse, in the order you have learned. The position is even.
+Both sides slid the center soldier and seated an elephant. By now you can see what these moves are for.
+Cho's chariot went out to {63} and took a wide row. The engine thinks Cho is slightly ahead here.
+Han took a soldier with the elephant and, while it was being taken back, sent a chariot deep into Cho's camp with check. Han traded a 3-point elephant for a 2-point soldier to buy a chance to attack.
+The general stepped down and a horse returned to {95} to cover it. When things get urgent, falling back like this is a good move too.
+Now Cho hits back. The elephant took a soldier, was taken back, and the chariot took again. Count it up: Cho gave a 3-point elephant and got two soldiers, 4 points.
+Han's horse jumped in and took a soldier but was captured right away, and an elephant took another soldier. Han lost a horse for two soldiers, a loss of 1 point. The margin is small, but the attacking horse is gone.
+Cho swung the other chariot around to {07}. A second chariot is now pointing toward the enemy general.
+The chariot went through {37} and took the cannon on {38}. Han took a horse with a soldier, but it is 7 points against 5, so Cho gains.
+Then the second chariot comes in with check. Two chariots are inside the enemy camp.
+Han blocked with a guard, and now the cannon on {88} came to {28} to back up the chariot. Under pressure, Han's general came out to {34}. The moment the general steps forward is the beginning of the end.
+The chariot took a guard. Han took the other chariot with a cannon, but it is too late. Find Cho's next move.
+~ Correct. It takes the horse with check.
+Cho even takes the blocking cannon and keeps giving check, leaving no time to breathe. Now for the last move.
+~ Checkmate!
+The chariot slid to the center and it was over. There was no magic. Cho built a good position, gained a little in every trade, and struck when the general came out.
+* Follow the six opening steps and you avoid big mistakes | Count the recaptures before you go in | When the general comes out, that is your chance
+# Annotated game 2: how a position falls apart | Learning from a game Cho lost
+This time Cho lost. Seeing where it started to go wrong teaches you even more. It was over in 58 moves.
+Cho placed a central cannon and slid the soldier to give check, the move from the lesson on traps. So far Cho is doing well.
+Han blocked, and both sides built their positions. Cho's elephant is on {75} and Han's on {45}. It is an even fight.
+Cho sent the chariot to {63} and then moved it again to {67}. While the chariot moved twice without a clear purpose, Han used two soldier moves to gain space. This is where the engine's evaluation starts to tilt.
+Han's chariot came all the way down to {09}, on Cho's back row. The engine thinks it was too early, but for Cho it is a clear warning.
+Cho went to take a soldier with an elephant, and Han took the soldier on {73} with an elephant, giving check. The fire has started near Cho's general first.
+While Cho was defending, Han's other chariot took the soldier on {72} and came in to {73}. Now both of Han's chariots are inside Cho's camp.
+Cho's pieces are scattered on the outside, while Han's horse and soldiers gather in the center. An attack needs several pieces moving together like this.
+Han took a horse with a chariot, and when that chariot was taken, a horse took a chariot back. Han won 5 and 13 points and gave up 13, a gain of 5.
+Cho gives check and holds on, but Han's horse has reached {85}, taking the cannon that stood there. It is right in front of the general.
+The horse gives check, a guard moves, and finally a soldier slides aside to open the cannon for checkmate. A game that began with a soldier sliding to give check ended the same way.
+The lessons of this game: do not move a chariot without a purpose, prepare as soon as an enemy chariot reaches your back row, and do not send every piece away from your general. Look back over your own games like this too. Analyze game will help you.
+* An enemy chariot on your back row is a warning | Do not attack with nobody left beside your general | When you start losing pieces, defend first
+# Before you move: an order for thinking | Five questions to ask every time
+What separates strong players from weak ones is not the lines they have memorized but the order in which they think. Ask the same five questions in the same order every time.
+One, what is my opponent's last move after? Skip this and you will lose pieces for nothing. Two, do I have a check or a capture? If so, count the recaptures too.
+Three, which of my pieces is in danger or idle? If there is nothing special to do, bring the piece that is doing the least to a better point.
+Four, what does this move leave behind? Look at the point the piece leaves and at what it was protecting. Five, what is my opponent's best reply? Reading just one move further cuts your mistakes a great deal.
+Let us practice. It is Cho's move. In the real game the cannon on {86} went back to {06}. Ask the fourth question. What has been left open?
+Han's chariot is on {24}. Find Han's move.
+~ Correct. The chariot came in deep, with check.
+The chariot came right into the palace and took the horse on {83}. When the cannon left {86}, nobody checked this path. A single question before moving would have prevented it.
+If five questions are too many, remember just one. If I play this, what will my opponent do? That one question saves more games than any other.
+* What is my opponent after? | Do I have a check or a capture? | Will any of my pieces be in danger after this?
+# How to practice and get better | Making good use of 30 minutes a day
+If you have finished the lessons, it is time to practice. First, play one game a day to the end. One game with thought is better than several fast ones. Try playing with the help features off at first.
+Second, always review your games. Press Analyze game and you will see where you went wrong and why. Before you look at the engine's answer, say in your own words why the move was bad. It will stay with you much longer.
+Third, the positions where you went wrong are collected as puzzles. They come back every few days, so solve them when they do. It is the fastest way to stop repeating a mistake.
+Fourth, solve five checkmate puzzles a day. Rather than struggling with one hard puzzle, repeat mates in one and two until you see them at a glance.
+Fifth, choose one opening and play twenty games with it. When you get stuck, look up what to play with the opening helper. After that, add new openings.
+What is the best way to review a game?
+~ Correct. What you think through first becomes your own.
+? Look at the engine's answer first / Think about the reason yourself, then look at the engine's answer / Skip the games you lost
+* Play a game, review it, solve it again as a puzzle | Do many easy checkmate puzzles quickly | Twenty games with the same opening
+# Final test | Put everything together
+This is the final test. It is fine to get things wrong, so take your time. First question. Which piece is worth the most points?
+~ Correct. The chariot is worth 13.
+? The cannon / The chariot / The horse
+Which of these is wrong about cannons?
+~ Correct. A cannon cannot capture a cannon.
+? They move by jumping over one piece / They cannot jump over each other / They can capture an enemy cannon
+Which of these is least urgent in the opening?
+~ Correct. A chariot that goes out alone gets chased around.
+? Bringing out the horses / Attacking alone with one chariot / Placing a central cannon
+A tactics question. Play the move that attacks a chariot and a cannon at once.
+~ Correct. A fork.
+An endgame question. Play the first move of a mate in two.
+~ Good. Now finish it.
+The general ran. What ends the game?
+~ Checkmate.
+Finish it in one move with a double check.
+~ Perfect.
+Win by giving up a chariot. Play the first move.
+~ Correct. It drags the guard away.
+The last move.
+~ Checkmate. Congratulations!
+Choose the right principle for when you are better and when you are worse.
+~ Correct.
+? Complicated when better, simple when worse / Simple when better, complicated when worse / Always just attack
+If you have come this far, you have the whole framework you need to understand janggi. From here you improve by playing. Play one game a day, review it, and solve again what you got wrong. Repeating that is the fastest way forward.
+* If you missed a question, go back to that lesson | A little every day with checkmate puzzles and your own mistakes | Asking before you move matters more than knowing

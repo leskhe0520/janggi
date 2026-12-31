@@ -1,0 +1,4 @@
+// 주제별 연습 문제를 다시 검증해 web/data.json에 넣는다
+const fs=require('fs');(async()=>{const K=await require('./common')(''+__dirname+'/../engine/janggi-9991472750de.nnue');const C='janggicasual';let T=[];for(const f of process.argv.slice(2))T.push(...JSON.parse(fs.readFileSync(f)));
+const seen=new Set,out=[],n={};const sc=t=>t.mate!=null?(t.mate>0?9000:-9000):t.cp;for(const t of T){if(seen.has(t.f))continue;seen.add(t.f);const v=K.go(t.f+' - - 0 1',[],'nodes 150000',2,C);if(v[0].pv[0]!=t.u||sc(v[0])-sc(v[1])<200)continue;n[t.th]=(n[t.th]||0)+1;out.push([t.th,t.f,t.u,K.parts(t.u)&&t.f.split(' ')[0].replace(/[\d\/]/g,'').length])}
+out.sort((a,b)=>a[3]-b[3]);const D=JSON.parse(fs.readFileSync(__dirname+'/../web/data.json'));D.tac=out.map(x=>x.slice(0,3));fs.writeFileSync(__dirname+'/../web/data.json',JSON.stringify(D));console.log(n,out.length)})()
